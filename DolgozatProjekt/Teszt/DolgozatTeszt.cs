@@ -4,6 +4,7 @@ using System;
 
 namespace DolgozatProject.Tests
 {
+
     public class DolgozatTest
     {
         private Dolgozat d = null!;
@@ -46,7 +47,7 @@ namespace DolgozatProject.Tests
         {
             d.PontFelvesz(85);
             d.PontFelvesz(90);
-            d.PontFelvesz(70);
+            d.PontFelvesz(75);
             Assert.That(d.Gyanus(1), Is.True);
 
         }
@@ -55,7 +56,23 @@ namespace DolgozatProject.Tests
         {
             Assert.Throws<ArgumentException>(() => d.Gyanus(-2));
         }
+        [Test]
+        public void Ervenytelen_VanErvenytelenPont()
+        {
+            d.PontFelvesz(50);
+            d.PontFelvesz(-1);
+            d.PontFelvesz(70);
+            Assert.That(d.Ervenytelen, Is.False);
+        }
+        [Test]
+        public void Ervenytelen_NincsErvenytelenPont()
+        {
+            d.PontFelvesz(50);
+            d.PontFelvesz(70);
+            Assert.That(d.Ervenytelen, Is.False);
+        }
         
+
         
        
     }
